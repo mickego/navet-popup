@@ -1,0 +1,25 @@
+name: Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          [ -n "$KEYSTORE_B64" ] || { echo "Add the KEYSTORE_B64 secret first"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > android/navet.keystore
+      - run: bash android/build.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -r navet_popup_ha.zip custom_components blueprints
+          TAG="v$(python3 -c 'import json;print(json.load(open("custom_components/navet_popup/manifest.json"))["version"])')"
+          gh release create "$TAG" android/build/NavetPopup.apk navet_popup_ha.zip --title "Navet Popup $TAG" --target "$GITHUB_SHA" --generate-notes
