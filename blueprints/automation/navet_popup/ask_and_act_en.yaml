@@ -1,0 +1,210 @@
+blueprint:
+  name: 'Navet Popup: ask and act'
+  domain: automation
+  input:
+    trigger_:
+      name: When
+      selector:
+        trigger: {}
+    tvs:
+      name: TVs (empty = all)
+      default: []
+      selector:
+        device:
+          integration: navet_popup
+          multiple: true
+    title:
+      name: Title
+      selector:
+        text: {}
+    message:
+      name: Message
+      default: ''
+      selector:
+        text: {}
+    camera:
+      name: Camera (optional)
+      default: ''
+      selector:
+        entity:
+          domain: camera
+    position:
+      name: Position
+      default: top_right
+      selector:
+        select:
+          options:
+          - top_left
+          - top_center
+          - top_right
+          - center_left
+          - center
+          - center_right
+          - bottom_left
+          - bottom_center
+          - bottom_right
+          - custom
+    seconds:
+      name: Close after seconds (0 = never)
+      default: 30
+      selector:
+        number:
+          min: 0
+          max: 3600
+          mode: box
+    label1:
+      name: 'Choice 1: button text'
+      default: ''
+      selector:
+        text: {}
+    do1:
+      name: 'Choice 1: actions'
+      default: []
+      selector:
+        action: {}
+    label2:
+      name: 'Choice 2: button text'
+      default: ''
+      selector:
+        text: {}
+    do2:
+      name: 'Choice 2: actions'
+      default: []
+      selector:
+        action: {}
+    label3:
+      name: 'Choice 3: button text'
+      default: ''
+      selector:
+        text: {}
+    do3:
+      name: 'Choice 3: actions'
+      default: []
+      selector:
+        action: {}
+    label4:
+      name: 'Choice 4: button text'
+      default: ''
+      selector:
+        text: {}
+    do4:
+      name: 'Choice 4: actions'
+      default: []
+      selector:
+        action: {}
+    no_answer:
+      name: Actions when nobody answers
+      default: []
+      selector:
+        action: {}
+triggers: !input 'trigger_'
+variables:
+  l1: !input 'label1'
+  l2: !input 'label2'
+  l3: !input 'label3'
+  l4: !input 'label4'
+  cam: !input 'camera'
+  tvs: !input 'tvs'
+  seconds: !input 'seconds'
+actions:
+- choose:
+  - conditions: '{{ cam != '''' and tvs | count > 0 }}'
+    sequence:
+    - action: navet_popup.show
+      data:
+        title: !input 'title'
+        message: !input 'message'
+        position: !input 'position'
+        duration: '{{ seconds | int }}'
+        buttons: '{% set ns = namespace(b=[]) %}{% for l in [l1,l2,l3,l4] %}{% if l %}{% set ns.b = ns.b + [{''id'': ''choice'' ~ loop.index, ''label'': l}] %}{% endif %}{% endfor %}{{ ns.b }}'
+        ok_button: true
+        wait: true
+        wait_timeout: '{{ (seconds | int) + 5 if seconds | int > 0 else 3600 }}'
+        camera_entity: '{{ cam }}'
+        device_id: '{{ tvs }}'
+      response_variable: answer
+    - choose:
+      - conditions: '{{ answer.action == ''choice1'' }}'
+        sequence: !input 'do1'
+      - conditions: '{{ answer.action == ''choice2'' }}'
+        sequence: !input 'do2'
+      - conditions: '{{ answer.action == ''choice3'' }}'
+        sequence: !input 'do3'
+      - conditions: '{{ answer.action == ''choice4'' }}'
+        sequence: !input 'do4'
+      - conditions: '{{ answer.action in [''timeout'',''no_answer'',''back''] }}'
+        sequence: !input 'no_answer'
+  - conditions: '{{ cam != '''' }}'
+    sequence:
+    - action: navet_popup.show
+      data:
+        title: !input 'title'
+        message: !input 'message'
+        position: !input 'position'
+        duration: '{{ seconds | int }}'
+        buttons: '{% set ns = namespace(b=[]) %}{% for l in [l1,l2,l3,l4] %}{% if l %}{% set ns.b = ns.b + [{''id'': ''choice'' ~ loop.index, ''label'': l}] %}{% endif %}{% endfor %}{{ ns.b }}'
+        ok_button: true
+        wait: true
+        wait_timeout: '{{ (seconds | int) + 5 if seconds | int > 0 else 3600 }}'
+        camera_entity: '{{ cam }}'
+      response_variable: answer
+    - choose:
+      - conditions: '{{ answer.action == ''choice1'' }}'
+        sequence: !input 'do1'
+      - conditions: '{{ answer.action == ''choice2'' }}'
+        sequence: !input 'do2'
+      - conditions: '{{ answer.action == ''choice3'' }}'
+        sequence: !input 'do3'
+      - conditions: '{{ answer.action == ''choice4'' }}'
+        sequence: !input 'do4'
+      - conditions: '{{ answer.action in [''timeout'',''no_answer'',''back''] }}'
+        sequence: !input 'no_answer'
+  - conditions: '{{ tvs | count > 0 }}'
+    sequence:
+    - action: navet_popup.show
+      data:
+        title: !input 'title'
+        message: !input 'message'
+        position: !input 'position'
+        duration: '{{ seconds | int }}'
+        buttons: '{% set ns = namespace(b=[]) %}{% for l in [l1,l2,l3,l4] %}{% if l %}{% set ns.b = ns.b + [{''id'': ''choice'' ~ loop.index, ''label'': l}] %}{% endif %}{% endfor %}{{ ns.b }}'
+        ok_button: true
+        wait: true
+        wait_timeout: '{{ (seconds | int) + 5 if seconds | int > 0 else 3600 }}'
+        device_id: '{{ tvs }}'
+      response_variable: answer
+    - choose:
+      - conditions: '{{ answer.action == ''choice1'' }}'
+        sequence: !input 'do1'
+      - conditions: '{{ answer.action == ''choice2'' }}'
+        sequence: !input 'do2'
+      - conditions: '{{ answer.action == ''choice3'' }}'
+        sequence: !input 'do3'
+      - conditions: '{{ answer.action == ''choice4'' }}'
+        sequence: !input 'do4'
+      - conditions: '{{ answer.action in [''timeout'',''no_answer'',''back''] }}'
+        sequence: !input 'no_answer'
+  default:
+  - action: navet_popup.show
+    data:
+      title: !input 'title'
+      message: !input 'message'
+      position: !input 'position'
+      duration: '{{ seconds | int }}'
+      buttons: '{% set ns = namespace(b=[]) %}{% for l in [l1,l2,l3,l4] %}{% if l %}{% set ns.b = ns.b + [{''id'': ''choice'' ~ loop.index, ''label'': l}] %}{% endif %}{% endfor %}{{ ns.b }}'
+      ok_button: true
+      wait: true
+      wait_timeout: '{{ (seconds | int) + 5 if seconds | int > 0 else 3600 }}'
+    response_variable: answer
+  - choose:
+    - conditions: '{{ answer.action == ''choice1'' }}'
+      sequence: !input 'do1'
+    - conditions: '{{ answer.action == ''choice2'' }}'
+      sequence: !input 'do2'
+    - conditions: '{{ answer.action == ''choice3'' }}'
+      sequence: !input 'do3'
+    - conditions: '{{ answer.action == ''choice4'' }}'
+      sequence: !input 'do4'
+    - conditions: '{{ answer.action in [''timeout'',''no_answer'',''back''] }}'
+      sequence: !input 'no_answer'
+mode: parallel

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Navet Popup</string>
+    <string name="ok">OK</string>
+    <string name="confirm">Press again to confirm</string>
+    <string name="service">Ready to receive popups</string>
+    <string name="address">Address</string>
+    <string name="code">Pairing code</string>
+    <string name="perm_ok">Display over other apps: allowed</string>
+    <string name="perm_missing">Display over other apps: NOT allowed</string>
+    <string name="perm_button">Allow display over other apps</string>
+    <string name="perm_adb">If no settings page opens, run:\nadb shell appops set se.navet.popup SYSTEM_ALERT_WINDOW allow</string>
+    <string name="test">Show test popup</string>
+    <string name="test_title">Navet Popup works</string>
+    <string name="test_message">Choose an answer with the remote.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="later">Remind in 1 min</string>
+    <string name="language">Language</string>
+    <string name="history">Recent popups</string>
+    <string name="dnd">Do not disturb</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="empty">Empty popup received</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Navet Popup</string>
+    <string name="ok">OK</string>
+    <string name="confirm">Tryck igen för att bekräfta</string>
+    <string name="service">Redo att ta emot popup-rutor</string>
+    <string name="address">Adress</string>
+    <string name="code">Parkopplingskod</string>
+    <string name="perm_ok">Visa över andra appar: tillåtet</string>
+    <string name="perm_missing">Visa över andra appar: INTE tillåtet</string>
+    <string name="perm_button">Tillåt visning över andra appar</string>
+    <string name="perm_adb">Om ingen inställningssida öppnas, kör:\nadb shell appops set se.navet.popup SYSTEM_ALERT_WINDOW allow</string>
+    <string name="test">Visa testruta</string>
+    <string name="test_title">Navet Popup fungerar</string>
+    <string name="test_message">Välj ett svar med fjärrkontrollen.</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nej</string>
+    <string name="later">Påminn om 1 min</string>
+    <string name="language">Språk</string>
+    <string name="history">Senaste rutorna</string>
+    <string name="dnd">Stör ej</string>
+    <string name="on">På</string>
+    <string name="off">Av</string>
+    <string name="empty">Tom popup mottagen</string>
+</resources>

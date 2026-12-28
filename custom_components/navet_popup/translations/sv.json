@@ -1,0 +1,210 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lägg till TV",
+        "description": "Öppna Navet Popup på TV:n för att se adress och parkopplingskod.",
+        "data": {
+          "name": "Namn",
+          "host": "IP-adress",
+          "port": "Port",
+          "token": "Parkopplingskod"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Fel parkopplingskod",
+      "cannot_connect": "Kan inte nå TV:n"
+    },
+    "abort": {
+      "already_configured": "TV:n finns redan (adressen uppdaterad)"
+    }
+  },
+  "entity": {
+    "notify": {
+      "popup": {
+        "name": "Popup"
+      }
+    },
+    "sensor": {
+      "last_answer": {
+        "name": "Senaste svar"
+      }
+    },
+    "switch": {
+      "dnd": {
+        "name": "Stör ej"
+      }
+    }
+  },
+  "services": {
+    "show": {
+      "name": "Visa popup",
+      "description": "Visa en popup-ruta på TV:n.",
+      "fields": {
+        "device_id": {
+          "name": "TV-apparater (tomt = alla)",
+          "description": "TV-apparater (tomt = alla)"
+        },
+        "title": {
+          "name": "Rubrik",
+          "description": "Rubrik"
+        },
+        "message": {
+          "name": "Meddelande",
+          "description": "Meddelande"
+        },
+        "icon": {
+          "name": "Ikon (emoji)",
+          "description": "Ikon (emoji)"
+        },
+        "duration": {
+          "name": "Stäng efter (0 = aldrig)",
+          "description": "Stäng efter (0 = aldrig)"
+        },
+        "ok_button": {
+          "name": "Visa OK-knapp",
+          "description": "Visa OK-knapp"
+        },
+        "buttons": {
+          "name": "Svarsknappar (max 6)",
+          "description": "Svarsknappar (max 6)"
+        },
+        "actions": {
+          "name": "Actions (som mobilnotiser)",
+          "description": "Actions (som mobilnotiser)"
+        },
+        "default_button": {
+          "name": "Förvald knapp (id)",
+          "description": "Förvald knapp (id)"
+        },
+        "timeout_action": {
+          "name": "Svar vid tidsgräns",
+          "description": "Svar vid tidsgräns"
+        },
+        "position": {
+          "name": "Placering",
+          "description": "Placering"
+        },
+        "x": {
+          "name": "X (egen placering)",
+          "description": "X (egen placering)"
+        },
+        "y": {
+          "name": "Y (egen placering)",
+          "description": "Y (egen placering)"
+        },
+        "margin": {
+          "name": "Marginal",
+          "description": "Marginal"
+        },
+        "size": {
+          "name": "Storlek",
+          "description": "Storlek"
+        },
+        "width_percent": {
+          "name": "Bredd",
+          "description": "Bredd"
+        },
+        "style": {
+          "name": "Stil",
+          "description": "Stil"
+        },
+        "color": {
+          "name": "Accentfärg",
+          "description": "Accentfärg"
+        },
+        "background": {
+          "name": "Bakgrundsfärg",
+          "description": "Bakgrundsfärg"
+        },
+        "opacity": {
+          "name": "Täckning",
+          "description": "Täckning"
+        },
+        "countdown": {
+          "name": "Nedräkningsstapel",
+          "description": "Nedräkningsstapel"
+        },
+        "progress": {
+          "name": "Förloppsstapel",
+          "description": "Förloppsstapel"
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "Kamera"
+        },
+        "camera_mode": {
+          "name": "Kameraläge",
+          "description": "Kameraläge"
+        },
+        "image_url": {
+          "name": "Bildadress",
+          "description": "Bildadress"
+        },
+        "image_refresh": {
+          "name": "Uppdatera bilden var",
+          "description": "Uppdatera bilden var"
+        },
+        "video_url": {
+          "name": "Videoadress",
+          "description": "Videoadress"
+        },
+        "video_type": {
+          "name": "Videotyp",
+          "description": "Videotyp"
+        },
+        "mute": {
+          "name": "Ljudlös video",
+          "description": "Ljudlös video"
+        },
+        "sound": {
+          "name": "Ljud",
+          "description": "Ljud"
+        },
+        "tts": {
+          "name": "Läs upp",
+          "description": "Läs upp"
+        },
+        "wake": {
+          "name": "Väck skärmen",
+          "description": "Väck skärmen"
+        },
+        "priority": {
+          "name": "Prioritet",
+          "description": "Prioritet"
+        },
+        "language": {
+          "name": "Språk",
+          "description": "Språk"
+        },
+        "id": {
+          "name": "Popup-id (samma id uppdaterar)",
+          "description": "Popup-id (samma id uppdaterar)"
+        },
+        "wait": {
+          "name": "Vänta på svar",
+          "description": "Vänta på svar"
+        },
+        "wait_timeout": {
+          "name": "Vänta högst",
+          "description": "Vänta högst"
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Stäng popup",
+      "description": "Stäng en popup-ruta, eller alla.",
+      "fields": {
+        "device_id": {
+          "name": "TV-apparater (tomt = alla)",
+          "description": "TV-apparater (tomt = alla)"
+        },
+        "id": {
+          "name": "Popup-id (tomt = alla)",
+          "description": "Vilken ruta som ska stängas"
+        }
+      }
+    }
+  }
+}
