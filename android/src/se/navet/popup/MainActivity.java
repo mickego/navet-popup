@@ -55,6 +55,9 @@ public class MainActivity extends Activity {
         button(l, c.getString(R.string.test), new Runnable() { public void run() {
             startService(new Intent(MainActivity.this, PopupService.class).putExtra("test", true));
         }}).requestFocus();
+        button(l, c.getString(R.string.help), new Runnable() { public void run() {
+            startActivity(new Intent(MainActivity.this, HelpActivity.class));
+        }});
         final String lang = Prefs.language(this);
         button(l, c.getString(R.string.language) + ": " + (lang.equals("sv") ? "Svenska" : lang.equals("en") ? "English" : "Auto"), new Runnable() { public void run() {
             String next = lang.equals("auto") ? "sv" : lang.equals("sv") ? "en" : "auto";

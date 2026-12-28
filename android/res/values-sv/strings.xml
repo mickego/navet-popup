@@ -22,4 +22,5 @@
     <string name="on">På</string>
     <string name="off">Av</string>
     <string name="empty">Tom popup mottagen</string>
+    <string name="help">Hjälp</string>
 </resources>

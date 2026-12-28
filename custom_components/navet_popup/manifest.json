@@ -11,9 +11,9 @@
     "http",
     "webhook"
   ],
-  "documentation": "https://github.com/mickego/navet-popup",
+  "documentation": "https://github.com/OWNER/navet-popup",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/mickego/navet-popup/issues",
-  "version": "1.0.1"
+  "issue_tracker": "https://github.com/OWNER/navet-popup/issues",
+  "version": "1.0.2"
 }

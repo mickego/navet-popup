@@ -1,5 +1,7 @@
 # Navet Popup
 
+**Guide:** [Svenska](docs/guide_sv.md) · [PDF](docs/NavetPopup_guide_sv.pdf) | [English](docs/guide_en.md) · [PDF](docs/NavetPopup_guide_en.pdf)
+
 *[English below](#english)*
 
 ## Svenska

@@ -22,4 +22,5 @@
     <string name="on">On</string>
     <string name="off">Off</string>
     <string name="empty">Empty popup received</string>
+    <string name="help">Help</string>
 </resources>
