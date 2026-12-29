@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">Navet Popup for Tasker</string>
+    <string name="tv" formatted="false">TV address (IP)</string>
+    <string name="find" formatted="false">Find TV</string>
+    <string name="searching" formatted="false">Searching…</string>
+    <string name="not_found" formatted="false">No TV found</string>
+    <string name="code" formatted="false">Pairing code</string>
+    <string name="template" formatted="false">Template</string>
+    <string name="none" formatted="false">(none)</string>
+    <string name="template_name" formatted="false">Name of the template</string>
+    <string name="save_template" formatted="false">Save as template</string>
+    <string name="delete_template" formatted="false">Delete template</string>
+    <string name="title" formatted="false">Title</string>
+    <string name="message" formatted="false">Message</string>
+    <string name="icon" formatted="false">Icon (emoji)</string>
+    <string name="position" formatted="false">Position</string>
+    <string name="size" formatted="false">Size</string>
+    <string name="style" formatted="false">Style</string>
+    <string name="sound" formatted="false">Sound</string>
+    <string name="duration" formatted="false">Seconds (0 = stays)</string>
+    <string name="tts" formatted="false">Read aloud</string>
+    <string name="progress" formatted="false">Progress 0–100 (empty = none)</string>
+    <string name="choice" formatted="false">Choice %d</string>
+    <string name="confirm" formatted="false">Needs two presses</string>
+    <string name="default_choice" formatted="false">Preselected choice (1–4)</string>
+    <string name="timeout_choice" formatted="false">Answer if nobody reacts (1–4)</string>
+    <string name="wait" formatted="false">Wait for the answer (%np_answer)</string>
+    <string name="test" formatted="false">Test now</string>
+    <string name="done" formatted="false">Save</string>
+    <string name="sent" formatted="false">Sent</string>
+    <string name="failed" formatted="false">Failed: %s</string>
+    <string name="need" formatted="false">Enter TV address and pairing code</string>
+    <string name="sending" formatted="false">Waiting for the popup answer</string>
+    <string name="hint" formatted="false">Tasker variables such as %BATT work in the text fields.</string>
+    <string name="accent" formatted="false">Accent colour (title and border)</string>
+    <string name="text_color" formatted="false">Message text colour</string>
+    <string name="background" formatted="false">Background colour</string>
+    <string name="opacity" formatted="false">Opacity 20–100 (empty = 92)</string>
+    <string name="bg_image" formatted="false">Background picture address (http)</string>
+    <string name="pick_picture" formatted="false">Choose picture from phone</string>
+    <string name="remove_picture" formatted="false">Remove chosen picture</string>
+    <string name="has_picture" formatted="false">A picture from the phone is chosen</string>
+    <string name="no_picture" formatted="false">No picture chosen from the phone</string>
+    <string name="image_dim" formatted="false">Dim the picture 0–100 (empty = 45)</string>
+    <string name="button_color" formatted="false">Colour of button %d</string>
+</resources>

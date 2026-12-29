@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from homeassistant.components import webhook
@@ -94,4 +95,27 @@ async def test_flow(hass, tv, enable_custom_integrations, hass_client_no_auth):
         await client.post(hook, json={"id": sent["id"], "action": "choice2", "token": "TESTCODE"})
         await hass.async_block_till_done()
     assert len(picked) == 2
+    # Templates: built in, own, variables and overrides.
+    hass.config.language = "en"
+    await hass.services.async_call("navet_popup", "show", {"template": "Doorbell"}, blocking=True)
+    sent = await hass.async_add_executor_job(received, tv, "/notify")
+    assert sent["size"] == "large" and sent["buttons"][0]["id"] == "coming"
+    await hass.services.async_call("navet_popup", "save_template",
+                                   {"name": "Hi", "title": "Hi {who}", "position": "center"}, blocking=True)
+    await hass.services.async_call("navet_popup", "show",
+                                   {"template": "Hi", "variables": {"who": "Anna"}, "duration": 5}, blocking=True)
+    sent = await hass.async_add_executor_job(received, tv, "/notify")
+    assert (sent["title"], sent["position"], sent["duration"]) == ("Hi Anna", "center", 5), sent
+    await hass.services.async_call("navet_popup", "delete_template", {"name": "Hi"}, blocking=True)
+    with pytest.raises(Exception):
+        await hass.services.async_call("navet_popup", "show", {"template": "Hi"}, blocking=True)
+
+    # A TV that announces itself only asks for the pairing code.
+    found = SimpleNamespace(host="127.0.0.1", port=17980, name="Navet Popup X._navetpopup._tcp.local.",
+                            properties={"id": "FAKE2"})
+    step = await hass.config_entries.flow.async_init("navet_popup", context={"source": "zeroconf"}, data=found)
+    assert step["step_id"] == "pair"
+    added = await hass.config_entries.flow.async_configure(step["flow_id"], {"name": "Two", "token": "TESTCODE"})
+    assert added["type"] == "create_entry"
+    await hass.async_block_till_done()
     assert await hass.config_entries.async_unload(entry.entry_id)

@@ -74,6 +74,8 @@ class PopupView extends FrameLayout {
         card.setBackground(shape(bg, accent(), popup.style.equals("alarm") ? 5 : 2, 14));
         card.setPadding(px(14), px(12), px(14), px(12));
         addView(card, new LayoutParams(width, full ? screenH - px(40) : -2));
+        final String picture = j.optString("background_image");
+        if (!picture.isEmpty()) backdrop(card, picture, alpha, bg, popup.style.equals("alarm") ? 5 : 2);
 
         String icon = j.optString("icon");
         String title = (icon.isEmpty() ? "" : icon + "  ") + popup.title;
@@ -84,7 +86,7 @@ class PopupView extends FrameLayout {
             card.addView(t);
         }
         if (!popup.message.isEmpty()) {
-            TextView m = text(c, popup.message, 15, Color.WHITE);
+            TextView m = text(c, popup.message, 15, color(j.optString("text_color"), Color.WHITE));
             m.setPadding(0, px(4), 0, 0);
             if (banner) { // scrolling ticker
                 m.setSingleLine(true);
@@ -133,6 +135,21 @@ class PopupView extends FrameLayout {
             a.setInterpolator(new LinearInterpolator());
             a.start();
         }
+    }
+
+    private void backdrop(final View card, final String source, final int alpha, int bg, final int border) {
+        int percent = Math.min(100, Math.max(0, popup.json.optInt("image_dim", 45)));
+        final int dim = (bg & 0x00ffffff) | (Math.round(percent * alpha / 100f) << 24);
+        new Thread() { public void run() {
+            try {
+                final android.graphics.Bitmap b = Backdrop.load(source);
+                if (b != null) card.post(new Runnable() { public void run() {
+                    int l = card.getPaddingLeft(), t = card.getPaddingTop(), r = card.getPaddingRight(), bottom = card.getPaddingBottom();
+                    card.setBackground(new Backdrop(b, alpha, dim, accent(), px(border), px(14)));
+                    card.setPadding(l, t, r, bottom);
+                }});
+            } catch (Exception ignored) { /* the plain background stays */ }
+        }}.start();
     }
 
     private void buttons(final Context c, LinearLayout card) {

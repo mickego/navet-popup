@@ -9,7 +9,7 @@ import java.util.*;
 
 final class Prefs {
     static final int PORT = 7980;
-    static final String VERSION = "1.0.2";
+    static final String VERSION = "1.2.0";
 
     static SharedPreferences get(Context c) { return c.getSharedPreferences("navet", Context.MODE_PRIVATE); }
 

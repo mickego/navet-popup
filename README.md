@@ -4,6 +4,14 @@
 
 *[English below](#english)*
 
+## Nytt i 1.1.0 / New in 1.1.0
+- Automatisk upptäckt / automatic discovery
+- Dashboardkort `custom:navet-popup-card` / dashboard card
+- Mallar, även egna / templates, including your own
+- Tasker-plugin `NavetPopupTasker.apk`
+
+Se guiden för detaljer. See the guide for details.
+
 ## Svenska
 
 Popup-rutor på Google TV från Home Assistant.

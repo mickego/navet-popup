@@ -1,23 +1,32 @@
 show:
   fields:
-    device_id:
+    template:
+      selector:
+        text: {}
+      example: Doorbell
+    variables:
+      selector:
+        object: {}
+      example:
+        name: Anna
+    device_id: &id005
       selector: &id004
         device:
           integration: navet_popup
           multiple: true
-    title:
+    title: &id006
       selector: &id001
         text: {}
       example: Front door
-    message:
+    message: &id007
       selector:
         text:
           multiline: true
       example: Someone is at the door
-    icon:
+    icon: &id008
       selector: *id001
       example: 🔔
-    duration:
+    duration: &id009
       selector:
         number:
           min: 0
@@ -25,10 +34,10 @@ show:
           unit_of_measurement: s
           mode: box
       example: 15
-    ok_button:
+    ok_button: &id010
       selector: &id003
         boolean: {}
-    buttons:
+    buttons: &id011
       selector:
         object: {}
       example:
@@ -38,14 +47,14 @@ show:
         confirm: true
       - id: ignore
         label: Ignore
-    actions:
+    actions: &id012
       selector:
         object: {}
-    default_button:
+    default_button: &id013
       selector: *id001
-    timeout_action:
+    timeout_action: &id014
       selector: *id001
-    position:
+    position: &id015
       selector:
         select:
           options:
@@ -59,20 +68,20 @@ show:
           - bottom_center
           - bottom_right
           - custom
-    x:
+    x: &id016
       selector: &id002
         number:
           min: 0
           max: 100
           unit_of_measurement: '%'
-    y:
+    y: &id017
       selector: *id002
-    margin:
+    margin: &id018
       selector:
         number:
           min: 0
           max: 100
-    size:
+    size: &id019
       selector:
         select:
           options:
@@ -81,9 +90,9 @@ show:
           - large
           - fullscreen
           - banner
-    width_percent:
+    width_percent: &id020
       selector: *id002
-    style:
+    style: &id021
       selector:
         select:
           options:
@@ -91,41 +100,41 @@ show:
           - success
           - warning
           - alarm
-    color:
+    color: &id022
       selector: *id001
       example: '#a855f7'
-    background:
+    background: &id023
       selector: *id001
       example: '#000000'
-    opacity:
+    opacity: &id024
       selector: *id002
-    countdown:
+    countdown: &id025
       selector: *id003
-    progress:
+    progress: &id026
       selector: *id002
-    camera_entity:
+    camera_entity: &id027
       selector:
         entity:
           domain: camera
-    camera_mode:
+    camera_mode: &id028
       selector:
         select:
           options:
           - live
           - live_hls
           - snapshot
-    image_url:
+    image_url: &id029
       selector: *id001
-    image_refresh:
+    image_refresh: &id030
       selector:
         number:
           min: 0
           max: 3600
           unit_of_measurement: s
           mode: box
-    video_url:
+    video_url: &id031
       selector: *id001
-    video_type:
+    video_type: &id032
       selector:
         select:
           options:
@@ -133,25 +142,25 @@ show:
           - hls
           - rtsp
           - mp4
-    mute:
+    mute: &id033
       selector: *id003
-    sound:
+    sound: &id034
       selector:
         select:
           options:
           - none
           - chime
           - alarm
-    tts:
+    tts: &id035
       selector: *id001
-    wake:
+    wake: &id036
       selector: *id003
-    priority:
+    priority: &id037
       selector:
         number:
           min: 0
           max: 100
-    language:
+    language: &id038
       selector:
         select:
           options:
@@ -160,18 +169,84 @@ show:
           - sv
     id:
       selector: *id001
-    wait:
+    wait: &id039
       selector: *id003
-    wait_timeout:
+    wait_timeout: &id040
       selector:
         number:
           min: 1
           max: 3600
           unit_of_measurement: s
           mode: box
+    text_color:
+      selector: &id041
+        text: {}
+    background_image:
+      selector: &id042
+        text: {}
+    image_dim:
+      selector: &id043
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: '%'
 dismiss:
   fields:
     device_id:
       selector: *id004
     id:
       selector: *id001
+save_template:
+  fields:
+    name:
+      required: true
+      selector:
+        text: {}
+    device_id: *id005
+    title: *id006
+    message: *id007
+    icon: *id008
+    duration: *id009
+    ok_button: *id010
+    buttons: *id011
+    actions: *id012
+    default_button: *id013
+    timeout_action: *id014
+    position: *id015
+    x: *id016
+    y: *id017
+    margin: *id018
+    size: *id019
+    width_percent: *id020
+    style: *id021
+    color: *id022
+    background: *id023
+    opacity: *id024
+    countdown: *id025
+    progress: *id026
+    camera_entity: *id027
+    camera_mode: *id028
+    image_url: *id029
+    image_refresh: *id030
+    video_url: *id031
+    video_type: *id032
+    mute: *id033
+    sound: *id034
+    tts: *id035
+    wake: *id036
+    priority: *id037
+    language: *id038
+    wait: *id039
+    wait_timeout: *id040
+    text_color:
+      selector: *id041
+    background_image:
+      selector: *id042
+    image_dim:
+      selector: *id043
+delete_template:
+  fields:
+    name:
+      required: true
+      selector:
+        text: {}

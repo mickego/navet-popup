@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">Navet Popup för Tasker</string>
+    <string name="tv" formatted="false">TV:ns adress (IP)</string>
+    <string name="find" formatted="false">Hitta TV</string>
+    <string name="searching" formatted="false">Söker…</string>
+    <string name="not_found" formatted="false">Ingen TV hittades</string>
+    <string name="code" formatted="false">Parkopplingskod</string>
+    <string name="template" formatted="false">Mall</string>
+    <string name="none" formatted="false">(ingen)</string>
+    <string name="template_name" formatted="false">Namn på mallen</string>
+    <string name="save_template" formatted="false">Spara som mall</string>
+    <string name="delete_template" formatted="false">Ta bort mallen</string>
+    <string name="title" formatted="false">Rubrik</string>
+    <string name="message" formatted="false">Meddelande</string>
+    <string name="icon" formatted="false">Ikon (emoji)</string>
+    <string name="position" formatted="false">Placering</string>
+    <string name="size" formatted="false">Storlek</string>
+    <string name="style" formatted="false">Stil</string>
+    <string name="sound" formatted="false">Ljud</string>
+    <string name="duration" formatted="false">Sekunder (0 = ligger kvar)</string>
+    <string name="tts" formatted="false">Läs upp</string>
+    <string name="progress" formatted="false">Förlopp 0–100 (tomt = inget)</string>
+    <string name="choice" formatted="false">Val %d</string>
+    <string name="confirm" formatted="false">Kräver två tryck</string>
+    <string name="default_choice" formatted="false">Förvalt val (1–4)</string>
+    <string name="timeout_choice" formatted="false">Svar om ingen reagerar (1–4)</string>
+    <string name="wait" formatted="false">Vänta på svaret (%np_answer)</string>
+    <string name="test" formatted="false">Testa nu</string>
+    <string name="done" formatted="false">Spara</string>
+    <string name="sent" formatted="false">Skickat</string>
+    <string name="failed" formatted="false">Misslyckades: %s</string>
+    <string name="need" formatted="false">Ange TV:ns adress och parkopplingskod</string>
+    <string name="sending" formatted="false">Väntar på svar från popupen</string>
+    <string name="hint" formatted="false">Taskers variabler, t.ex. %BATT, fungerar i textfälten.</string>
+    <string name="accent" formatted="false">Accentfärg (rubrik och ram)</string>
+    <string name="text_color" formatted="false">Meddelandets textfärg</string>
+    <string name="background" formatted="false">Bakgrundsfärg</string>
+    <string name="opacity" formatted="false">Täckning 20–100 (tomt = 92)</string>
+    <string name="bg_image" formatted="false">Bakgrundsbild, adress (http)</string>
+    <string name="pick_picture" formatted="false">Välj bild från telefonen</string>
+    <string name="remove_picture" formatted="false">Ta bort vald bild</string>
+    <string name="has_picture" formatted="false">En bild från telefonen är vald</string>
+    <string name="no_picture" formatted="false">Ingen bild vald från telefonen</string>
+    <string name="image_dim" formatted="false">Tona ner bilden 0–100 (tomt = 45)</string>
+    <string name="button_color" formatted="false">Färg på knapp %d</string>
+</resources>

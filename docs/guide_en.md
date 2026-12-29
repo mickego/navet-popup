@@ -45,6 +45,74 @@ If the TV got a new IP address, add it again with the same code and the address 
 
 Under Settings, System, Network, Home Assistant needs a local address that the TV can reach.
 
+## Automatic discovery
+The TV app announces itself on the network. Home Assistant then shows the TV as discovered under Settings, Devices and services. Press Add, give it a name and enter the pairing code. If the TV gets a new IP address it is updated automatically.
+
+The TV and Home Assistant must be on the same network. If it is not found, add it by hand as above.
+
+## The dashboard card
+Edit a dashboard, choose Add card and search for Navet Popup. Or add it manually:
+
+```
+type: custom:navet-popup-card
+```
+
+If the card does not show up, reload the browser or restart the Home Assistant app.
+
+In the card you choose template, text, TV, position, size, style, time, camera and up to 4 choices. Show popup sends it and shows the answer. The card is for writing and testing; put actions that depend on the answer in an automation.
+
+## Templates in Home Assistant
+A template is saved settings for a popup. Built in: Doorbell, Laundry done, Garage door open and Alarm (Swedish names if Home Assistant is in Swedish).
+
+Create your own in the card with Save as template, or with the action navet_popup.save_template. Saving with the same name overwrites it. Only your own templates can be deleted.
+
+Use a template like this. What you give yourself wins over the template:
+
+```
+action: navet_popup.show
+data:
+  template: Doorbell
+  camera_entity: camera.front_door
+```
+
+Variables make a template dynamic. Write {name} in title, message, speech or button text:
+
+```
+action: navet_popup.save_template
+data:
+  name: Arrival
+  title: "{who} is home"
+```
+
+```
+action: navet_popup.show
+data:
+  template: Arrival
+  variables:
+    who: Anna
+```
+
+## Tasker plugin
+Install NavetPopupTasker.apk on the phone. In Tasker: new action, Plugin, Navet Popup for Tasker, tap the pencil.
+
+1. Press Find TV or type the IP address.
+2. Enter the pairing code.
+3. Pick a template or fill in title, message and up to 4 choices.
+4. Try it with Test now and press Save.
+
+Tasker variables such as %BATT work in the text fields. Your own templates are saved on the phone with Save as template.
+
+Appearance: you can set accent, text, background and button colours and opacity. Tap a colour square or type #RRGGBB. Give a background picture as an address, or choose one with Choose picture from phone. It is scaled down and sent with the popup.
+
+With Wait for the answer the task gets two variables:
+
+- %np_answer: choice1 to choice4, ok, timeout, back, dismissed or no_answer.
+- %np_label: the text of the chosen button.
+
+Then use If on %np_answer to do different things. On failure the reason is in %errmsg. Camera, picture and video are not part of the plugin.
+
+If the phone stops Tasker or the plugin in the background, turn off battery optimisation for them. Finding the TV automatically needs the same Wi-Fi.
+
 ## Your first popup
 Go to Developer tools, Actions, and choose Navet Popup: Show popup. Or use YAML:
 
@@ -83,6 +151,10 @@ If you send directly to the app (without Home Assistant) with duration 0, add a 
 - background: background colour.
 - opacity: 20 to 100 percent, 92 by default.
 - progress: progress bar 0 to 100. Send the same id again to update it.
+
+- text_color: the colour of the message text.
+- background_image: background picture from an address the TV can reach.
+- image_dim: how much the picture is dimmed with the background colour, 0 to 100, 45 by default.
 
 ## Answer buttons
 Up to 6 buttons. Each button can have:

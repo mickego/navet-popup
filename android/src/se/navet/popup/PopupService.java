@@ -5,6 +5,8 @@ import android.content.*;
 import android.graphics.PixelFormat;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
+import android.net.nsd.NsdManager;
+import android.net.nsd.NsdServiceInfo;
 import android.os.*;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
@@ -12,12 +14,17 @@ import android.view.*;
 import org.json.*;
 import java.io.OutputStream;
 import java.net.*;
+import java.net.URLDecoder;
 import java.util.*;
 
 /** Keeps the web server running, holds the queue and draws the popups. */
 public class PopupService extends Service implements HttpServer.Handler {
     static final List<String> history = Collections.synchronizedList(new ArrayList<String>());
 
+    private final Map<String, String> results = Collections.synchronizedMap(new LinkedHashMap<String, String>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, String> e) { return size() > 50; }
+    });
+    private NsdManager.RegistrationListener nsd;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final List<Popup> queue = new ArrayList<Popup>();
     private final Map<String, Runnable> snoozed = new HashMap<String, Runnable>();
@@ -43,6 +50,24 @@ public class PopupService extends Service implements HttpServer.Handler {
         foreground();
         server = new HttpServer(Prefs.PORT, Prefs.token(this), this);
         try { server.start(); } catch (Exception e) { history.add(0, "Server: " + e.getMessage()); }
+        advertise();
+    }
+
+    /** Lets Home Assistant and the Tasker plugin find the TV by itself. */
+    private void advertise() {
+        NsdServiceInfo info = new NsdServiceInfo();
+        info.setServiceName("Navet Popup " + Build.MODEL);
+        info.setServiceType("_navetpopup._tcp.");
+        info.setPort(Prefs.PORT);
+        info.setAttribute("id", Prefs.deviceId(this));
+        nsd = new NsdManager.RegistrationListener() {
+            public void onServiceRegistered(NsdServiceInfo i) { }
+            public void onRegistrationFailed(NsdServiceInfo i, int code) { }
+            public void onServiceUnregistered(NsdServiceInfo i) { }
+            public void onUnregistrationFailed(NsdServiceInfo i, int code) { }
+        };
+        try { ((NsdManager) getSystemService(NSD_SERVICE)).registerService(info, NsdManager.PROTOCOL_DNS_SD, nsd); }
+        catch (Exception e) { history.add(0, "NSD: " + e.getMessage()); }
     }
 
     private void foreground() {
@@ -68,6 +93,7 @@ public class PopupService extends Service implements HttpServer.Handler {
 
     @Override public void onDestroy() {
         server.stop();
+        try { ((NsdManager) getSystemService(NSD_SERVICE)).unregisterService(nsd); } catch (Exception ignored) { }
         close();
         if (tts != null) tts.shutdown();
         super.onDestroy();
@@ -93,6 +119,12 @@ public class PopupService extends Service implements HttpServer.Handler {
                     .put("version", Prefs.VERSION).put("overlay", Settings.canDrawOverlays(this))
                     .put("dnd", Prefs.get(this).getBoolean("dnd", false)).toString();
         }
+        if (method.equals("GET") && path.startsWith("/result?id=")) {
+            String action = results.get(URLDecoder.decode(path.substring(11), "UTF-8"));
+            JSONObject r = new JSONObject().put("done", action != null);
+            if (action != null) r.put("action", action);
+            return r.toString();
+        }
         if (!method.equals("POST")) return null;
         final JSONObject o = body.isEmpty() ? new JSONObject() : new JSONObject(body);
         if (path.equals("/notify")) {
@@ -105,6 +137,7 @@ public class PopupService extends Service implements HttpServer.Handler {
             }
             if (Prefs.get(this).getBoolean("dnd", false) && !p.style.equals("alarm"))
                 return "{\"ok\":false,\"error\":\"dnd\"}";
+            results.remove(p.id);
             main.post(new Runnable() { public void run() { show(p); } });
             return new JSONObject().put("ok", true).put("id", p.id).toString();
         }
@@ -141,7 +174,12 @@ public class PopupService extends Service implements HttpServer.Handler {
             cancelSnooze(id);
             for (Iterator<Popup> i = queue.iterator(); i.hasNext(); ) if (i.next().id.equals(id)) i.remove();
         }
-        if (current != null && (id.isEmpty() || current.popup.id.equals(id))) { close(); next(); }
+        if (!id.isEmpty()) results.put(id, "dismissed");
+        if (current != null && (id.isEmpty() || current.popup.id.equals(id))) {
+            results.put(current.popup.id, "dismissed");
+            close();
+            next();
+        }
     }
 
     private void cancelSnooze(String id) {
@@ -234,6 +272,7 @@ public class PopupService extends Service implements HttpServer.Handler {
         close();
         history.add(0, android.text.format.DateFormat.format("HH:mm", new Date()) + "  " + p.title + " \u2192 " + (b != null ? b.label : action));
         while (history.size() > 20) history.remove(history.size() - 1);
+        results.put(p.id, action);
         report(p, action);
         if (b != null && b.snooze > 0) {
             Runnable r = new Runnable() { public void run() { snoozed.remove(p.id); show(p); } };

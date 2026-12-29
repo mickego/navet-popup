@@ -22,6 +22,8 @@ from homeassistant.helpers.network import NoURLAvailableError, get_url
 
 from .api import NavetClient, NavetError
 from .const import DOMAIN, EVENT_ACTION
+from .frontend import async_setup_frontend
+from .templates import Templates, fill
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.NOTIFY, Platform.SENSOR, Platform.SWITCH]
@@ -37,29 +39,34 @@ PERCENT = vol.All(vol.Coerce(int), vol.Range(min=0, max=100))
 SHOW_SCHEMA = vol.Schema(
     {
         vol.Optional("device_id"): vol.All(cv.ensure_list, [str]),
+        vol.Optional("template"): cv.string,
+        vol.Optional("variables"): dict,
         vol.Optional("id"): cv.string,
-        vol.Optional("title", default=""): cv.string,
-        vol.Optional("message", default=""): cv.string,
+        vol.Optional("title"): cv.string,
+        vol.Optional("message"): cv.string,
         vol.Optional("icon"): cv.string,
-        vol.Optional("duration", default=15): vol.All(vol.Coerce(int), vol.Range(min=0, max=86400)),
-        vol.Optional("position", default="top_right"): vol.In(POSITIONS),
+        vol.Optional("duration"): vol.All(vol.Coerce(int), vol.Range(min=0, max=86400)),
+        vol.Optional("position"): vol.In(POSITIONS),
         vol.Optional("x"): PERCENT,
         vol.Optional("y"): PERCENT,
         vol.Optional("margin"): PERCENT,
-        vol.Optional("size", default="medium"): vol.In(["small", "medium", "large", "fullscreen", "banner"]),
+        vol.Optional("size"): vol.In(["small", "medium", "large", "fullscreen", "banner"]),
         vol.Optional("width_percent"): PERCENT,
-        vol.Optional("style", default="info"): vol.In(["info", "success", "warning", "alarm"]),
+        vol.Optional("style"): vol.In(["info", "success", "warning", "alarm"]),
         vol.Optional("color"): cv.string,
         vol.Optional("background"): cv.string,
         vol.Optional("opacity"): PERCENT,
-        vol.Optional("ok_button", default=False): cv.boolean,
+        vol.Optional("text_color"): cv.string,
+        vol.Optional("background_image"): cv.string,
+        vol.Optional("image_dim"): PERCENT,
+        vol.Optional("ok_button"): cv.boolean,
         vol.Optional("buttons"): vol.All(cv.ensure_list, [vol.Any(cv.string, dict)], vol.Length(max=6)),
         vol.Optional("actions"): vol.All(cv.ensure_list, [dict], vol.Length(max=6)),
         vol.Optional("default_button"): cv.string,
         vol.Optional("timeout_action"): cv.string,
         vol.Optional("countdown"): cv.boolean,
         vol.Optional("camera_entity"): cv.entity_id,
-        vol.Optional("camera_mode", default="live"): vol.In(["live", "live_hls", "snapshot"]),
+        vol.Optional("camera_mode"): vol.In(["live", "live_hls", "snapshot"]),
         vol.Optional("image_url"): cv.string,
         vol.Optional("image_refresh"): vol.All(vol.Coerce(int), vol.Range(min=0, max=3600)),
         vol.Optional("video_url"): cv.string,
@@ -71,10 +78,19 @@ SHOW_SCHEMA = vol.Schema(
         vol.Optional("wake"): cv.boolean,
         vol.Optional("priority"): vol.All(vol.Coerce(int), vol.Range(min=0, max=100)),
         vol.Optional("language"): vol.In(["auto", "en", "sv"]),
-        vol.Optional("wait", default=False): cv.boolean,
-        vol.Optional("wait_timeout", default=120): vol.All(vol.Coerce(int), vol.Range(min=1, max=3600)),
+        vol.Optional("wait"): cv.boolean,
+        vol.Optional("wait_timeout"): vol.All(vol.Coerce(int), vol.Range(min=1, max=3600)),
     }
 )
+DEFAULTS = {
+    "title": "", "message": "", "duration": 15, "position": "top_right", "size": "medium",
+    "style": "info", "ok_button": False, "camera_mode": "live", "wait": False, "wait_timeout": 120,
+}
+# What a template may hold: everything a popup can, but not which call it belongs to.
+TEMPLATE_KEYS = {str(k) for k in SHOW_SCHEMA.schema} - {"template", "variables", "id"}
+SAVE_SCHEMA = SHOW_SCHEMA.extend({vol.Required("name"): vol.All(cv.string, vol.Length(min=1, max=60))})
+DELETE_SCHEMA = vol.Schema({vol.Required("name"): cv.string})
+
 DISMISS_SCHEMA = vol.Schema(
     {vol.Optional("device_id"): vol.All(cv.ensure_list, [str]), vol.Optional("id", default=""): cv.string}
 )
@@ -132,9 +148,29 @@ async def _camera(hass: HomeAssistant, popup: dict, entity_id: str, mode: str) -
 
 async def async_setup(hass: HomeAssistant, config) -> bool:
     data = hass.data.setdefault(DOMAIN, {"clients": {}, "waiting": {}})
+    templates = Templates(hass)
+    await templates.load()
+    await async_setup_frontend(hass, templates)
+
+    async def save_template(call: ServiceCall) -> None:
+        values = dict(call.data)
+        name = values.pop("name")
+        await templates.save(name, {k: v for k, v in values.items() if k in TEMPLATE_KEYS})
+
+    async def delete_template(call: ServiceCall) -> None:
+        if not await templates.delete(call.data["name"]):
+            raise ServiceValidationError("Only your own templates can be deleted")
 
     async def show(call: ServiceCall):
-        popup = dict(call.data)
+        data_in = dict(call.data)
+        template = data_in.pop("template", None)
+        variables = data_in.pop("variables", {})
+        base = {}
+        if template:
+            base = templates.get(template)
+            if base is None:
+                raise ServiceValidationError(f"Unknown template: {template}")
+        popup = fill({**DEFAULTS, **base, **data_in}, variables)
         entries = _targets(hass, popup.pop("device_id", None))
         wait = popup.pop("wait")
         wait_timeout = popup.pop("wait_timeout")
@@ -200,6 +236,8 @@ async def async_setup(hass: HomeAssistant, config) -> bool:
         DOMAIN, "show", show, schema=SHOW_SCHEMA, supports_response=SupportsResponse.OPTIONAL
     )
     hass.services.async_register(DOMAIN, "dismiss", dismiss, schema=DISMISS_SCHEMA)
+    hass.services.async_register(DOMAIN, "save_template", save_template, schema=SAVE_SCHEMA)
+    hass.services.async_register(DOMAIN, "delete_template", delete_template, schema=DELETE_SCHEMA)
     return True
 
 

@@ -10,6 +10,14 @@
           "port": "Port",
           "token": "Pairing code"
         }
+      },
+      "pair": {
+        "title": "TV found",
+        "description": "Enter the pairing code shown by Navet Popup on the TV.",
+        "data": {
+          "name": "Name",
+          "token": "Pairing code"
+        }
       }
     },
     "error": {
@@ -18,7 +26,8 @@
     },
     "abort": {
       "already_configured": "The TV is already added (address updated)"
-    }
+    },
+    "flow_title": "{name}"
   },
   "entity": {
     "notify": {
@@ -189,6 +198,26 @@
         "wait_timeout": {
           "name": "Wait at most",
           "description": "Wait at most"
+        },
+        "template": {
+          "name": "Template",
+          "description": "Template"
+        },
+        "variables": {
+          "name": "Variables for {name} in texts",
+          "description": "Variables for {name} in texts"
+        },
+        "text_color": {
+          "name": "Text colour",
+          "description": "Text colour"
+        },
+        "background_image": {
+          "name": "Background picture URL",
+          "description": "Background picture URL"
+        },
+        "image_dim": {
+          "name": "Dim the picture",
+          "description": "Dim the picture"
         }
       }
     },
@@ -203,6 +232,182 @@
         "id": {
           "name": "Popup id (empty = all)",
           "description": "Which popup to close"
+        }
+      }
+    },
+    "save_template": {
+      "name": "Save template",
+      "description": "Save these settings as your own template.",
+      "fields": {
+        "name": {
+          "name": "Template name",
+          "description": "Template name"
+        },
+        "device_id": {
+          "name": "TVs (empty = all)",
+          "description": "TVs (empty = all)"
+        },
+        "title": {
+          "name": "Title",
+          "description": "Title"
+        },
+        "message": {
+          "name": "Message",
+          "description": "Message"
+        },
+        "icon": {
+          "name": "Icon (emoji)",
+          "description": "Icon (emoji)"
+        },
+        "duration": {
+          "name": "Close after (0 = never)",
+          "description": "Close after (0 = never)"
+        },
+        "ok_button": {
+          "name": "Show OK button",
+          "description": "Show OK button"
+        },
+        "buttons": {
+          "name": "Answer buttons (max 6)",
+          "description": "Answer buttons (max 6)"
+        },
+        "actions": {
+          "name": "Actions (mobile notification style)",
+          "description": "Actions (mobile notification style)"
+        },
+        "default_button": {
+          "name": "Preselected button (id)",
+          "description": "Preselected button (id)"
+        },
+        "timeout_action": {
+          "name": "Answer on timeout",
+          "description": "Answer on timeout"
+        },
+        "position": {
+          "name": "Position",
+          "description": "Position"
+        },
+        "x": {
+          "name": "X (custom position)",
+          "description": "X (custom position)"
+        },
+        "y": {
+          "name": "Y (custom position)",
+          "description": "Y (custom position)"
+        },
+        "margin": {
+          "name": "Margin",
+          "description": "Margin"
+        },
+        "size": {
+          "name": "Size",
+          "description": "Size"
+        },
+        "width_percent": {
+          "name": "Width",
+          "description": "Width"
+        },
+        "style": {
+          "name": "Style",
+          "description": "Style"
+        },
+        "color": {
+          "name": "Accent colour",
+          "description": "Accent colour"
+        },
+        "background": {
+          "name": "Background colour",
+          "description": "Background colour"
+        },
+        "opacity": {
+          "name": "Opacity",
+          "description": "Opacity"
+        },
+        "countdown": {
+          "name": "Countdown bar",
+          "description": "Countdown bar"
+        },
+        "progress": {
+          "name": "Progress bar",
+          "description": "Progress bar"
+        },
+        "camera_entity": {
+          "name": "Camera",
+          "description": "Camera"
+        },
+        "camera_mode": {
+          "name": "Camera mode",
+          "description": "Camera mode"
+        },
+        "image_url": {
+          "name": "Image URL",
+          "description": "Image URL"
+        },
+        "image_refresh": {
+          "name": "Refresh image every",
+          "description": "Refresh image every"
+        },
+        "video_url": {
+          "name": "Video URL",
+          "description": "Video URL"
+        },
+        "video_type": {
+          "name": "Video type",
+          "description": "Video type"
+        },
+        "mute": {
+          "name": "Mute video",
+          "description": "Mute video"
+        },
+        "sound": {
+          "name": "Sound",
+          "description": "Sound"
+        },
+        "tts": {
+          "name": "Read aloud",
+          "description": "Read aloud"
+        },
+        "wake": {
+          "name": "Wake the screen",
+          "description": "Wake the screen"
+        },
+        "priority": {
+          "name": "Priority",
+          "description": "Priority"
+        },
+        "language": {
+          "name": "Language",
+          "description": "Language"
+        },
+        "wait": {
+          "name": "Wait for the answer",
+          "description": "Wait for the answer"
+        },
+        "wait_timeout": {
+          "name": "Wait at most",
+          "description": "Wait at most"
+        },
+        "text_color": {
+          "name": "Text colour",
+          "description": "Text colour"
+        },
+        "background_image": {
+          "name": "Background picture URL",
+          "description": "Background picture URL"
+        },
+        "image_dim": {
+          "name": "Dim the picture",
+          "description": "Dim the picture"
+        }
+      }
+    },
+    "delete_template": {
+      "name": "Delete template",
+      "description": "Delete one of your own templates.",
+      "fields": {
+        "name": {
+          "name": "Template name",
+          "description": "Template name"
         }
       }
     }

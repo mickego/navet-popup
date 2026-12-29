@@ -45,6 +45,74 @@ Har TV:n bytt IP-adress, lägg till den igen med samma kod så uppdateras adress
 
 Under Inställningar, System, Nätverk måste Home Assistant ha en lokal adress som TV:n når.
 
+## Automatisk upptäckt
+TV-appen annonserar sig på nätverket. Home Assistant visar då TV:n under Inställningar, Enheter och tjänster som hittad. Tryck Lägg till, ge den ett namn och ange parkopplingskoden. Byter TV:n IP-adress uppdateras den automatiskt.
+
+TV:n och Home Assistant måste vara på samma nätverk. Hittas den inte, lägg till den för hand enligt ovan.
+
+## Kortet i dashboarden
+Redigera en dashboard, välj Lägg till kort och sök på Navet Popup. Eller lägg in manuellt:
+
+```
+type: custom:navet-popup-card
+```
+
+Syns kortet inte, ladda om webbläsaren eller starta om Home Assistant-appen.
+
+I kortet väljer du mall, text, TV, placering, storlek, stil, tid, kamera och upp till 4 val. Visa popup skickar direkt och visar svaret. Kortet är till för att skriva och testa; åtgärder kopplade till svaret gör du i en automation.
+
+## Mallar i Home Assistant
+En mall är sparade inställningar för en ruta. Färdiga mallar: Dörrklocka, Tvätten klar, Garageporten öppen och Larm (engelska namn om Home Assistant är på engelska).
+
+Egna mallar skapar du i kortet med Spara som mall, eller med åtgärden navet_popup.save_template. Sparar du med samma namn skrivs mallen över. Bara egna mallar kan tas bort.
+
+Använd en mall så här. Det du själv anger går före mallen:
+
+```
+action: navet_popup.show
+data:
+  template: Dörrklocka
+  camera_entity: camera.ytterdorr
+```
+
+Variabler gör mallen dynamisk. Skriv {namn} i rubrik, meddelande, uppläsning eller knapptext:
+
+```
+action: navet_popup.save_template
+data:
+  name: Hemkomst
+  title: "{vem} är hemma"
+```
+
+```
+action: navet_popup.show
+data:
+  template: Hemkomst
+  variables:
+    vem: Anna
+```
+
+## Tasker-plugin
+Installera NavetPopupTasker.apk på telefonen. I Tasker: ny åtgärd, Plugin, Navet Popup for Tasker, tryck på pennan.
+
+1. Tryck Hitta TV eller skriv IP-adressen.
+2. Ange parkopplingskoden.
+3. Välj en mall eller fyll i rubrik, text och upp till 4 val.
+4. Testa med Testa nu och tryck Spara.
+
+Taskers variabler, till exempel %BATT, fungerar i textfälten. Egna mallar sparas i telefonen med Spara som mall.
+
+Utseende: du kan välja accentfärg, textfärg, bakgrundsfärg, knappfärger och täckning. Tryck på en färgruta eller skriv #RRGGBB. Bakgrundsbild anges som adress, eller väljs från telefonen med Välj bild från telefonen. Bilden förminskas och följer med rutan.
+
+Med Vänta på svaret får tasken två variabler:
+
+- %np_answer: choice1 till choice4, ok, timeout, back, dismissed eller no_answer.
+- %np_label: texten på den valda knappen.
+
+Använd sedan If på %np_answer för att göra olika saker. Vid fel finns orsaken i %errmsg. Kamera, bild och video ingår inte i pluginet.
+
+Stoppar telefonen Tasker eller pluginet i bakgrunden, stäng av batterioptimering för dem. Att hitta TV:n automatiskt kräver samma Wi-Fi.
+
 ## Din första ruta
 Gå till Utvecklarverktyg, Åtgärder, välj Navet Popup: Visa popup. Eller använd YAML:
 
@@ -83,6 +151,10 @@ Skickar du direkt till appen (utan Home Assistant) med duration 0 måste du sjä
 - background: bakgrundsfärg.
 - opacity: täckning 20 till 100 procent, 92 om inget anges.
 - progress: förloppsstapel 0 till 100. Skicka samma id igen för att uppdatera.
+
+- text_color: meddelandets textfärg.
+- background_image: bakgrundsbild från en adress som TV:n når.
+- image_dim: hur mycket bilden tonas ner med bakgrundsfärgen, 0 till 100, 45 om inget anges.
 
 ## Svarsknappar
 Upp till 6 knappar. Varje knapp kan ha:

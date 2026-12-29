@@ -3,17 +3,22 @@
   "name": "Navet Popup",
   "after_dependencies": [
     "camera",
+    "frontend",
     "stream"
   ],
   "codeowners": [],
   "config_flow": true,
   "dependencies": [
     "http",
-    "webhook"
+    "webhook",
+    "websocket_api"
   ],
-  "documentation": "https://github.com/OWNER/navet-popup",
+  "documentation": "https://github.com/mickego/navet-popup",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/OWNER/navet-popup/issues",
-  "version": "1.0.2"
+  "issue_tracker": "https://github.com/mickego/navet-popup/issues",
+  "version": "1.2.0",
+  "zeroconf": [
+    "_navetpopup._tcp.local."
+  ]
 }
